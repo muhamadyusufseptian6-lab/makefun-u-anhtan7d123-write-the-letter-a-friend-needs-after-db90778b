@@ -17,8 +17,16 @@ LETTER = (
     "it before you spend another dollar."
 )
 
+# The kit gate: entry.txt must be 1-700 characters. Fail loudly instead of
+# writing an entry the scorer would refuse.
+GATE_MAX_CHARS = 700
+
 
 def main() -> None:
+    if not 1 <= len(LETTER) <= GATE_MAX_CHARS:
+        raise SystemExit(
+            f"letter is {len(LETTER)} characters, outside the 1-700 gate"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
